@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Nightshift</title>
+<meta name="claude:search" content="Website of the indie game studio Project Nightshift. It shows the studio's Roblox game Save Pets From The Tsunami with a scroll-driven tsunami scene, screenshots and game facts, and ends with a mysterious coming-soon teaser. Dark night-sky look with parallax mountains, a moon, stars and hidden easter eggs; a studio landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Nacht-Palette für beide Themes: Tiefblau, Mondlicht, ein scharfes Koralle */
+:root{color-scheme:dark;--bg:#0d1322;--deep:#080c17;--panel:#151d33;--ink:#eef0f6;--dim:#a9b1c7;--moon:#f4ecd0;--hot:#ff5a4f;--sea:#2f9be8;--grass:#5cb85c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<style>
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(8,12,23,.82);backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Syne,sans-serif;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.02em}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--moon);box-shadow:inset -6px -3px 0 #c9bf9c;display:block}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--dim);font-weight:600;font-size:15px}
+nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+@media(max-width:620px){nav ul li:nth-child(2){display:none}.logo span{font-size:15px}}
+</style>
+<nav id="nav">
+  <a class="logo" href="#top"><i></i><span>Project Nightshift</span></a>
+  <ul>
+    <li><a href="#game">Game</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#soon">Next</a></li>
+  </ul>
+</nav>
+
+<!-- HERO: Nachtlandschaft mit Parallax -->
+<style>
+#top{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#070b16,#1a2747 70%,#26365c)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.layer{position:absolute;left:-5%;width:110%;bottom:0;will-change:transform}
+.layer svg{width:100%;height:auto;display:block}
+#moon{position:absolute;right:12%;top:14%;width:clamp(90px,13vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbea,#f4ecd0 55%,#d9cda6);box-shadow:0 0 60px 18px rgba(244,236,208,.18),inset -18px -10px 0 rgba(170,158,120,.35);cursor:pointer;will-change:transform;border:0;padding:0}
+#moon::before,#moon::after{content:"";position:absolute;border-radius:50%;background:rgba(170,158,120,.35)}
+#moon::before{width:22%;height:22%;left:24%;top:30%}
+#moon::after{width:13%;height:13%;left:58%;top:58%}
+#moon.pet{background:radial-gradient(circle at 38% 36%,#fff,#fff 55%,#e8e8e8)}
+#moon.pet::before{width:16%;height:16%;left:26%;top:38%;background:#1d2236}
+#moon.pet::after{width:16%;height:16%;left:58%;top:38%;background:#1d2236}
+.hero-txt{position:absolute;left:0;right:0;top:28%;z-index:5;will-change:transform}
+.hero-txt h1{font-size:clamp(44px,8.5vw,120px);font-weight:800;max-width:10ch;letter-spacing:-.01em}
+.hero-txt h1 span{display:block;color:var(--moon)}
+.hero-txt p{max-width:44ch;color:var(--dim);font-size:clamp(16px,1.6vw,19px);margin:22px 0 28px}
+.hero-txt .btn{color:var(--ink)}
+.hero-txt .btn:hover{background:var(--ink);color:var(--bg)}
+.lit{cursor:pointer}
+.lit rect{transition:fill .2s}
+#cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#cue b{width:2px;height:34px;background:linear-gradient(var(--moon),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<header id="top">
+  <canvas id="stars"></canvas>
+  <button id="moon" aria-label="The moon"></button>
+  <div class="layer" data-speed="0.15">
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="none"><path fill="#24345a" d="M0 260 C140 170 260 210 380 150 C520 80 640 190 780 130 C930 60 1060 170 1200 110 C1320 60 1400 120 1440 100 V420 H0Z"/></svg>
+  </div>
+  <div class="layer" data-speed="0.3">
+    <svg viewBox="0 0 1440 380" preserveAspectRatio="none"><path fill="#18233f" d="M0 250 C180 180 300 260 470 200 C640 140 760 250 940 190 C1110 130 1250 230 1440 170 V380 H0Z"/></svg>
+  </div>
+  <div class="layer" data-speed="0.5">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none" id="city">
+      <g fill="#0b1020">
+        <rect x="40" y="150" width="90" height="150"/><rect x="150" y="110" width="70" height="190"/><rect x="235" y="170" width="110" height="130"/>
+        <rect x="360" y="90" width="80" height="210"/><rect x="455" y="140" width="120" height="160"/><rect x="590" y="60" width="90" height="240"/>
+        <rect x="700" y="130" width="140" height="170"/><rect x="860" y="100" width="80" height="200"/><rect x="955" y="160" width="120" height="140"/>
+        <rect x="1090" y="80" width="95" height="220"/><rect x="1200" y="140" width="110" height="160"/><rect x="1325" y="115" width="115" height="185"/>
+        <rect x="0" y="230" width="1440" height="70"/>
+      </g>
+      <g fill="#1f2a47" id="wins"></g>
+      <g class="lit" id="litwin"><rect x="618" y="92" width="16" height="20" fill="#ff5a4f"/></g>
+    </svg>
+  </div>
+  <div class="hero-txt wrap" data-speed="-0.25">
+    <h1>Project <span>Nightshift</span></h1>
+    <p>A small indie studio that builds games after dark. Our first game is out on Roblox, and the next one is already in the works.</p>
+    <a class="btn" href="#game">See our game</a>
+  </div>
+  <div id="cue"><b></b>scroll</div>
+</header>
+
+<!-- LAUFBAND -->
+<style>
+.marquee{background:var(--hot);color:#140a0a;overflow:hidden;white-space:nowrap;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(18px,2.4vw,30px);padding:14px 0}
+.marquee div{display:inline-block;will-change:transform}
+.marquee span{margin:0 28px}
+</style>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<!-- SPIEL: Tsunami-Szene, die beim Scrollen über das Bild rollt -->
+<style>
+#game{position:relative;overflow-x:clip;background:linear-gradient(#26365c,#3d8fd6 18%,#7cc6f2 40%)}
+.g-intro{padding:clamp(60px,9vw,120px) 0 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.g-intro h2{font-family:Fredoka,Syne,sans-serif;font-weight:700;font-size:clamp(38px,6vw,76px);color:#fff;text-shadow:0 4px 0 #1a2440}
+.g-intro h2 em{font-style:normal;color:#ffd23f;display:block}
+.g-intro p{max-width:52ch;color:#e9f4ff;font-size:17px;margin:16px 0 0}
+.g-icon{width:clamp(96px,12vw,150px);border-radius:26px;border:4px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(-6deg)}
+.pin{height:230vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.frame{position:relative;width:100%;aspect-ratio:16/9;max-height:78svh;border-radius:26px;overflow:hidden;border:5px solid #fff;box-shadow:0 30px 60px rgba(8,20,50,.35);background:#7cc6f2}
+.frame img{width:100%;height:100%;object-fit:cover}
+#wave{position:absolute;top:-4%;bottom:-4%;left:0;width:100%;will-change:transform;pointer-events:none}
+.hud{position:absolute;left:16px;top:16px;display:flex;gap:10px;flex-wrap:wrap;z-index:3}
+.hud div{background:rgba(255,255,255,.92);color:#123;font-family:Fredoka,sans-serif;font-weight:700;border-radius:14px;padding:8px 14px;font-size:clamp(14px,1.6vw,20px);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.hud b{color:#e8473f}
+</style>
+<section id="game">
+  <div class="wrap g-intro">
+    <div>
+      <h2>Save Pets <em>From The Tsunami!</em></h2>
+      <p>Run into the valley, grab a pet and get it home before the wave hits. Every pet earns money in your base, even while you're offline. The further you go, the rarer the pets, and the less time you have.</p>
+    </div>
+    <img class="g-icon" src="img/game-icon.jpg" alt="Game icon: a panda, a golden giraffe and a chick in front of a giant wave">
+  </div>
+  <div class="pin" id="pin">
+    <div class="stage wrap">
+      <div class="frame">
+        <img src="img/game-raw.jpg" alt="Pets running across a green valley as a giant blue tsunami rolls in behind them">
+        <div class="hud"><div>Wave: <b id="wDist">580</b> studs away</div><div>Pets saved: <b id="saved">0</b></div></div>
+        <svg id="wave" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#9fe0ff"/><stop offset=".25" stop-color="#3aa8ef"/><stop offset=".75" stop-color="#1a6fc4" stop-opacity=".95"/><stop offset="1" stop-color="#1a6fc4" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path fill="url(#wg)" d="M60 600 C70 430 120 250 230 165 C310 105 420 115 460 190 C490 250 440 300 395 282 C358 268 368 226 405 230 C360 330 360 470 400 600Z M380 600 C420 460 420 330 470 240 C520 150 500 60 430 0 H1000 V600Z"/>
+          <g stroke="#cdeeff" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round">
+            <path d="M520 160 C600 150 680 170 760 150"/><path d="M500 300 C590 290 650 310 740 290"/><path d="M520 450 C600 440 680 460 780 440"/>
+          </g>
+          <g fill="#fff">
+            <circle cx="200" cy="178" r="24"/><circle cx="245" cy="150" r="28"/><circle cx="298" cy="133" r="26"/><circle cx="350" cy="134" r="24"/><circle cx="398" cy="150" r="22"/><circle cx="438" cy="178" r="18"/>
+            <circle cx="70" cy="585" r="22"/><circle cx="110" cy="592" r="16"/><circle cx="35" cy="594" r="14"/><circle cx="140" cy="560" r="10"/><circle cx="175" cy="210" r="11"/><circle cx="150" cy="250" r="7"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAKTEN + GALERIE -->
+<style>
+#facts{background:linear-gradient(#7cc6f2,#5cb85c 2px,#4aa34c);color:#fff;padding:clamp(50px,7vw,90px) 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.stat{background:rgba(0,0,0,.14);border-radius:22px;padding:22px}
+.stat b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(40px,5vw,64px);line-height:1;color:#fff}
+.stat span{color:#eaffe9;font-size:16px}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:clamp(50px,7vw,80px) 0 20px;flex-wrap:wrap}
+.gal-head h3{font-family:Fredoka,sans-serif;font-size:clamp(28px,4vw,44px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:transparent;color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.arrows button:hover{background:#fff;color:#2e7d32}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(82%,620px);scroll-snap-align:start;margin:0;background:#fff;color:#123;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.18);transform:rotate(var(--r,0deg));transition:transform .3s}
+.gal figure:hover{transform:rotate(0) translateY(-4px)}
+.gal img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.gal figcaption{padding:16px 20px 20px}
+.gal figcaption b{font-family:Fredoka,sans-serif;font-size:22px;display:block}
+.play{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.play .btn{background:#fff;color:#2e7d32;border-color:#fff;font-size:17px}
+.play .btn:hover{background:#ffd23f;border-color:#ffd23f}
+.play small{color:#eaffe9;font-size:14px}
+</style>
+<section id="facts">
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="gal-head">
+      <h3>What you do in the game</h3>
+      <div class="arrows"><button id="prev" aria-label="Previous picture">‹</button><button id="next" aria-label="Next picture">›</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Game pictures"></div>
+    <div class="play">
+      <a class="btn" href="https://www.roblox.com/games/119899324074633">Play it on Roblox</a>
+      <small>Free to play on Roblox (PC, phone, tablet and console).</small>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<style>
+#studio{background:linear-gradient(#4aa34c,#26365c 12%,var(--bg) 40%);padding:clamp(70px,10vw,140px) 0}
+.st{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.st h2{font-size:clamp(34px,5vw,58px)}
+.st h2 span{color:var(--moon)}
+.st p{color:var(--dim);max-width:56ch;font-size:17px}
+.clock{aspect-ratio:1;max-width:380px;width:100%;margin-inline:auto;border-radius:50%;background:radial-gradient(circle,#1b2540,#0f1628 70%);border:3px solid #2a3658;position:relative;box-shadow:0 0 0 14px rgba(244,236,208,.04)}
+.clock i{position:absolute;left:50%;top:50%;transform-origin:50% 100%;border-radius:6px;background:var(--moon)}
+#hh{width:8px;height:26%;margin:-26% 0 0 -4px}
+#mm{width:5px;height:38%;margin:-38% 0 0 -2.5px}
+#ss{width:2px;height:42%;margin:-42% 0 0 -1px;background:var(--hot)}
+.clock b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--hot)}
+.clock em{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-style:normal;color:var(--dim);font-size:14px}
+.tick{position:absolute;left:50%;top:6%;width:3px;height:6%;margin-left:-1.5px;background:#3a4770;transform-origin:50% 733%}
+.steps{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.steps span{background:var(--panel);border:1px solid #26314f;border-radius:999px;padding:8px 16px;font-size:15px}
+</style>
+<section id="studio">
+  <div class="wrap st">
+    <div>
+      <h2>Made at night, <span>played all day.</span></h2>
+      <p>Project Nightshift is an independent game studio. We build fast, test with real players, and keep what's fun. Our tools: Roblox Studio, Blender, Unity and a lot of late-night coffee.</p>
+      <div class="steps"><span>Idea</span><span>Build</span><span>Playtest</span><span>Polish</span><span>Release</span></div>
+    </div>
+    <div class="clock" id="clock" aria-label="A clock showing the current time"><i id="hh"></i><i id="mm"></i><i id="ss"></i><b></b><em id="ctext"></em></div>
+  </div>
+</section>
+
+<!-- COMING SOON: nur ein Teaser -->
+<style>
+#soon{background:var(--deep);position:relative;overflow:hidden;padding:clamp(90px,12vw,170px) 0;text-align:center}
+#soon::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
+.sig{color:var(--hot);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.sig::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hot);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.glitch{font-size:clamp(48px,10vw,140px);font-weight:800;margin:18px 0 10px;position:relative;display:inline-block;color:var(--ink)}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none}
+.glitch::before{color:var(--hot);transform:translate(3px,0);clip-path:inset(0 0 60% 0);animation:g1 3s infinite steps(1)}
+.glitch::after{color:#7fd3ff;transform:translate(-3px,0);clip-path:inset(55% 0 0 0);animation:g2 2.4s infinite steps(1)}
+@keyframes g1{0%,92%{transform:translate(0)}93%{transform:translate(5px,-2px)}96%{transform:translate(-4px,1px)}}
+@keyframes g2{0%,88%{transform:translate(0)}90%{transform:translate(-6px,2px)}94%{transform:translate(3px,0)}}
+.redact{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:26px auto;max-width:640px}
+.redact span{height:26px;background:#e9e6dc;border-radius:4px;cursor:pointer}
+#tw{min-height:3.2em;color:var(--dim);font-size:clamp(16px,1.8vw,19px);max-width:46ch;margin:10px auto 0}
+.shape{width:clamp(180px,26vw,300px);aspect-ratio:1;margin:40px auto 0;position:relative}
+.shape div{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,90,79,.25),transparent 60%);filter:blur(2px)}
+.shape svg{position:absolute;inset:0;width:100%;height:100%}
+.load{max-width:420px;margin:34px auto 0}
+.load div{height:8px;background:#1b2238;border-radius:8px;overflow:hidden}
+.load i{display:block;height:100%;width:0;background:var(--hot)}
+.load p{font-size:13px;color:var(--dim);margin:10px 0 0}
+</style>
+<section id="soon">
+  <div class="wrap">
+    <span class="sig">Incoming transmission</span>
+    <div><h2 class="glitch" data-t="Coming soon">Coming soon</h2></div>
+    <div class="redact" id="redact" aria-label="Redacted text"></div>
+    <p id="tw"></p>
+    <div class="shape" aria-hidden="true"><div></div>
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="70" fill="none" stroke="#2a3150" stroke-width="2" stroke-dasharray="4 8"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="40s" repeatCount="indefinite"/></circle><circle cx="100" cy="100" r="40" fill="none" stroke="#ff5a4f" stroke-width="2" stroke-dasharray="60 200"><animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="9s" repeatCount="indefinite"/></circle><text x="100" y="108" text-anchor="middle" fill="#eef0f6" font-family="Syne" font-weight="800" font-size="26">?</text></svg>
+    </div>
+    <div class="load"><div><i id="bar"></i></div><p id="pct">Decrypting… 0%</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+footer{background:var(--deep);border-top:1px solid #1b2238;padding:34px 0 46px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none;margin-left:18px}
+footer a:hover{color:var(--ink)}
+.secret{color:var(--deep);user-select:text}
+.secret::selection{background:var(--hot);color:#fff}
+#eggs{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--panel);border:1px solid #2a3658;border-radius:999px;padding:8px 14px;font-size:14px;display:none}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);visibility:hidden;z-index:70;background:var(--moon);color:#141a2c;font-weight:700;padding:12px 20px;border-radius:14px;transition:transform .35s;max-width:calc(100% - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#bigwave{position:fixed;inset:0;z-index:80;pointer-events:none;transform:translateX(110%)}
+#bigwave.go{transition:transform 2.6s cubic-bezier(.4,.1,.3,1);transform:translateX(-160%)}
+</style>
+<footer>
+  <div class="wrap">
+    <div>© 2026 Project Nightshift <span class="secret">· you read the fine print. nobody reads the fine print. respect. ·</span></div>
+    <div><a href="#game">Game</a><a href="#studio">Studio</a><a href="#soon">Next</a></div>
+  </div>
+</footer>
+<div id="eggs">Easter eggs: <b id="eggn">0</b>/5</div>
+<div id="toast" role="status"></div>
+<svg id="bigwave" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path fill="#2f9be8" d="M0 900 C40 600 160 300 360 180 C500 100 640 140 690 260 C720 340 650 390 600 360 C560 330 590 290 630 300 C560 450 560 700 620 900Z M600 0 H1600 V900 H600Z"/><g fill="#fff"><circle cx="330" cy="190" r="40"/><circle cx="410" cy="150" r="44"/><circle cx="500" cy="140" r="38"/><circle cx="580" cy="160" r="34"/><circle cx="640" cy="210" r="26"/></g></svg>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* --- Sterne (Canvas) --- */
+const cv = $('#stars'), cx = cv.getContext('2d');
+let stars = [], fire = false;
+function sizeStars(){
+  cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio;
+  stars = Array.from({length: Math.round(cv.clientWidth / 6)}, () => ({x: Math.random(), y: Math.random() * .75, r: Math.random() * 1.4 + .3, p: Math.random() * 6, vx: (Math.random() - .5) * .0004}));
+}
+function drawStars(t){
+  cx.clearRect(0, 0, cv.width, cv.height);
+  for (const s of stars){
+    const a = .45 + .55 * Math.sin(t / 900 + s.p);
+    if (fire){ s.x = (s.x + s.vx + 1) % 1; cx.fillStyle = `rgba(255,214,90,${a})`; }
+    else cx.fillStyle = `rgba(244,236,208,${a})`;
+    cx.beginPath(); cx.arc(s.x * cv.width, s.y * cv.height, s.r * devicePixelRatio * (fire ? 1.8 : 1), 0, 7); cx.fill();
+  }
+  if (!reduce) requestAnimationFrame(drawStars);
+}
+sizeStars(); requestAnimationFrame(drawStars);
+addEventListener('resize', sizeStars);
+
+/* --- Fenster in der Stadt --- */
+const wins = [];
+[[40,150,90],[150,110,70],[235,170,110],[360,90,80],[455,140,120],[590,60,90],[700,130,140],[860,100,80],[955,160,120],[1090,80,95],[1200,140,110],[1325,115,115]].forEach(([x,y,w]) => {
+  for (let wy = y + 14; wy < 222; wy += 30) for (let wx = x + 10; wx < x + w - 14; wx += 24) if (Math.random() < .42) wins.push(`<rect x="${wx}" y="${wy}" width="12" height="16"/>`);
+});
+$('#wins').innerHTML = wins.join('');
+
+/* --- Laufband --- */
+const words = ['Save Pets From The Tsunami', 'Out now on Roblox', 'Project Nightshift', 'Something new is coming'];
+$('#mq').innerHTML = [...words, ...words, ...words].map(w => `<span>${w}</span><span>✦</span>`).join('');
+
+/* --- Fakten --- */
+const facts = [[33, 'pets to collect'], [5, 'zones in the valley'], [5, 'kinds of waves'], [30, 'minutes between events'], [3, 'new quests every day']];
+$('#stats').innerHTML = facts.map(([n, t]) => `<div class="stat"><b data-n="${n}">${n}</b><span>${t}</span></div>`).join('');
+
+/* --- Galerie --- */
+const pics = [
+  ['game-hero.jpg', 'Outrun the wave', 'Grab a pet and run home. Huts and towers save you from smaller waves.', '-1.5deg'],
+  ['game-mutations.jpg', 'Catch mutations', 'Gold, Lava, Toxic and Rainbow waves turn pets into rare versions worth far more.', '1deg'],
+  ['game-eggs.jpg', 'Hatch rare pets', 'From Rebirth 2 you unlock the Egg Hatcher, the only way to get Divine pets.', '-1deg'],
+  ['game-bases.jpg', 'Build, steal, trade', 'Grow your base with rebirths, raise your water shield, steal from others or trade.', '1.5deg'],
+];
+$('#gal').innerHTML = pics.map(([f, t, d, r]) => `<figure style="--r:${r}"><img src="img/${f}" alt="${t}" loading="lazy"><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+const gal = $('#gal');
+const step = dir => gal.scrollBy({left: dir * gal.querySelector('figure').offsetWidth + dir * 18, behavior: 'smooth'});
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+/* --- Uhr --- */
+const tick = document.createDocumentFragment();
+for (let i = 0; i < 12; i++){ const d = document.createElement('i'); d.className = 'tick'; d.style.transform = `rotate(${i * 30}deg)`; tick.appendChild(d); }
+$('#clock').prepend(tick);
+function clock(){
+  const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = d.getHours() % 12 + m / 60;
+  $('#hh').style.transform = `rotate(${h * 30}deg)`; $('#mm').style.transform = `rotate(${m * 6}deg)`; $('#ss').style.transform = `rotate(${s * 6}deg)`;
+  const hr = d.getHours();
+  $('#ctext').textContent = hr >= 18 || hr < 6 ? 'Night shift: we\'re working' : 'Daytime. We\'re asleep';
+}
+clock(); setInterval(clock, 1000);
+
+/* --- Teaser --- */
+const bars = [90, 140, 60, 180, 110, 70, 150, 95, 130];
+$('#redact').innerHTML = bars.map(w => `<span style="width:${w}px"></span>`).join('');
+const lines = ['Something is being built after dark.', 'No name yet. No date yet.', 'Just a signal. Stay tuned.'];
+let li = 0, ci = 0;
+function type(){
+  const tw = $('#tw'); const l = lines[li];
+  tw.textContent = l.slice(0, ci) + (ci % 2 ? '▍' : ' ');
+  if (ci++ > l.length + 18){ ci = 0; li = (li + 1) % lines.length; }
+  setTimeout(type, ci > l.length ? 90 : 55);
+}
+type();
+let pctV = 0;
+setInterval(() => { pctV = Math.min(87, pctV + Math.random() * 3); if (pctV >= 87) pctV = 12 + Math.random() * 10;
+  $('#bar').style.width = pctV + '%'; $('#pct').textContent = `Decrypting… ${Math.floor(pctV)}%`; }, 700);
+
+/* --- Scroll-Effekte: Parallax, Welle, Nav --- */
+const layers = [...document.querySelectorAll('[data-speed]')];
+const pin = $('#pin'), wave = $('#wave');
+function onScroll(){
+  const y = scrollY;
+  $('#nav').classList.toggle('solid', y > 40);
+  if (y < innerHeight * 1.2) layers.forEach(l => l.style.transform = `translateY(${y * l.dataset.speed}px)`);
+  $('#moon').style.transform = `translateY(${y * .35}px)`;
+  $('#mq').style.transform = `translateX(${-y * .4 % 2000}px)`;
+  const r = pin.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  wave.style.transform = `translateX(${105 - 215 * p}%)`;
+  $('#wDist').textContent = Math.round(580 * (1 - p));
+  $('#saved').textContent = Math.round(p * 12);
+}
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+/* --- Zahlen zählen hoch, wenn sie ins Bild kommen --- */
+const nums = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || reduce) return;
+  const b = e.target, n = +b.dataset.n, t0 = performance.now();
+  const run = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(run); };
+  requestAnimationFrame(run); nums.unobserve(b);
+}), {threshold: .6});
+document.querySelectorAll('.stat b').forEach(b => nums.observe(b));
+
+/* --- Easter Eggs --- */
+let found = new Set();
+try { found = new Set(JSON.parse(localStorage.getItem('nsEggs') || '[]')); } catch (e) {}
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
+function egg(id, msg){
+  if (!found.has(id)){ found.add(id); try { localStorage.setItem('nsEggs', JSON.stringify([...found])); } catch (e) {} }
+  $('#eggs').style.display = 'block'; $('#eggn').textContent = found.size;
+  toast(found.size === 5 ? msg + '  All 5 found. You are officially on the night shift.' : msg);
+}
+if (found.size) { $('#eggs').style.display = 'block'; $('#eggn').textContent = found.size; }
+
+// 1: den Mond 7x anklicken
+let moonClicks = 0;
+$('#moon').onclick = () => { if (++moonClicks === 7){ $('#moon').classList.toggle('pet'); egg('moon', 'The moon was a pet all along.'); moonClicks = 0; } };
+
+// 2: Konami-Code -> Tsunami über die ganze Seite
+const kon = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let kp = 0, typed = '';
+addEventListener('keydown', e => {
+  kp = e.key === kon[kp] ? kp + 1 : (e.key === kon[0] ? 1 : 0);
+  if (kp === kon.length){ kp = 0; const w = $('#bigwave'); w.classList.remove('go'); void w.getBoundingClientRect(); w.classList.add('go'); setTimeout(() => w.classList.remove('go'), 2800); egg('konami', 'TSUNAMI! Hope you saved your pets.'); }
+  // 3: "nightshift" tippen -> Sterne werden Glühwürmchen
+  if (e.key.length === 1){ typed = (typed + e.key.toLowerCase()).slice(-10); if (typed === 'nightshift'){ fire = !fire; egg('type', 'Fireflies are on the night shift too.'); } }
+});
+
+// 4: das rote Fenster in der Stadt
+$('#litwin').addEventListener('click', () => {
+  const r = $('#litwin rect'); let n = 0;
+  const iv = setInterval(() => { r.setAttribute('fill', n % 2 ? '#ff5a4f' : '#f4ecd0'); if (++n > 7) clearInterval(iv); }, 140);
+  egg('window', 'Someone is still awake in there. It\'s us.');
+});
+
+// 5: die geschwärzten Balken 5x anklicken
+let rc = 0;
+$('#redact').addEventListener('click', () => { if (++rc === 5){ rc = 0; egg('redact', 'Nice try. It stays secret… for now.'); } });
+
+// für alle, die in die Konsole schauen
+console.log('%cProject Nightshift', 'font:800 28px Syne,sans-serif;color:#f4ecd0;background:#0d1322;padding:8px 14px;border-radius:8px');
+console.log('Looking for secrets? There are 5 easter eggs on this page. Hint: the moon likes attention, and old games had a famous code.');
+}
+</script>
+</body>
+</html>
